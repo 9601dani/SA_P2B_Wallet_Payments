@@ -41,11 +41,9 @@ public class walletDBEntity {
     private BigDecimal balance = BigDecimal.ZERO;
 
     @CreationTimestamp
-    @Column(name = "created_at", updatable = false)
     private Instant createdAt;
 
     @UpdateTimestamp
-    @Column(name = "updated_at")
     private Instant updatedAt;
 
 }

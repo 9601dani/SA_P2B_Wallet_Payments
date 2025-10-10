@@ -23,7 +23,7 @@ CREATE TABLE "finance"."wallet" (
   owner_id UUID NOT NULL,
   balance DECIMAL(10,2) DEFAULT 0,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  updated_at TIMESTAMP
 );
 
 CREATE TABLE "finance"."transaction" (
@@ -33,7 +33,8 @@ CREATE TABLE "finance"."transaction" (
   transaction_type transaction_type NOT NULL,
   description TEXT,
   transaction_date TIMESTAMP NOT NULL,
-  created_at TIMESTAMP DEFAULT (CURRENT_TIMESTAMP)
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP
 );
 
 CREATE UNIQUE INDEX ON "finance"."wallet" ("owner_type", "owner_id");

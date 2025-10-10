@@ -47,7 +47,9 @@ public class transactionDBEntity {
     private Instant transactionDate;
 
     @CreationTimestamp
-    @Column(name = "created_at", updatable = false)
     private Instant createdAt;
+
+    @UpdateTimestamp
+    private Instant updatedAt;
 
 }
