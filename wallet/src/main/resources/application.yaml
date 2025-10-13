@@ -5,7 +5,7 @@ server:
     include-binding-errors: always
 
   servlet:
-    context-path: /api/wallet
+    context-path: /api/wallet-payments
 
 logging:
   level:

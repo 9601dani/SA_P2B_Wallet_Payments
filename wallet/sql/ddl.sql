@@ -18,6 +18,11 @@ CREATE TYPE "owner_type" AS ENUM (
   'cinema'
 );
 
+CREATE TYPE "type_cost" AS ENUM (
+  'COST_PER_DAY_CINEMA',
+  'AD_BLOCK'
+);
+
 CREATE TABLE "finance"."wallet" (
   id UUID PRIMARY KEY DEFAULT (uuid_generate_v4()),
   owner_type owner_type NOT NULL,
@@ -40,7 +45,10 @@ CREATE TABLE "finance"."transaction" (
 
 CREATE TABLE "config_company"."global_cost" (
   id UUID PRIMARY KEY DEFAULT (uuid_generate_v4()),
-  cost_per_day_cinema DECIMAL(10,2)
+  type_cost type_cost NOT NULL,
+  cost DECIMAL(10,2),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP
 );
 
 CREATE UNIQUE INDEX ON "finance"."wallet" ("owner_type", "owner_id");

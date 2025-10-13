@@ -1,5 +1,6 @@
-package com.codenbugs.wallet.globalCost.infraestructure.persistence.entity;
+package com.codenbugs.wallet.globalCost.infrastructure.outputadapter.persistence.entity;
 
+import com.codenbugs.wallet.globalCost.domain.enums.TypeCost;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -21,7 +22,7 @@ import static lombok.AccessLevel.PRIVATE;
 @NoArgsConstructor
 @RequiredArgsConstructor
 @AllArgsConstructor(access = PRIVATE)
-public class globalCostDBentity {
+public class GlobalCostDBEntity {
 
     @Id
     @GeneratedValue
@@ -29,8 +30,13 @@ public class globalCostDBentity {
     private UUID id;
 
     @NonNull
-    @Column(name = "cost_per_day_cinema", precision = 10, scale = 2)
-    private BigDecimal costPerDayCinema;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private TypeCost typeCost;
+
+    @NonNull
+    @Column(precision = 10, scale = 2)
+    private BigDecimal cost;
 
     @CreationTimestamp
     private Instant createdAt;
