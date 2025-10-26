@@ -15,4 +15,15 @@ public class GlobalCostMapperPersistence {
                 globalCostDBEntity.getTypeCost(),
                 globalCostDBEntity.getCost());
     }
+
+    public GlobalCostDBEntity toDbEntity(GlobalCostDomainEntity globalCostDomainEntity){
+        if(globalCostDomainEntity == null){
+            return  null;
+        }
+
+        return GlobalCostDBEntity.builder()
+                .typeCost(globalCostDomainEntity.getTypeCost())
+                .cost(globalCostDomainEntity.getCost())
+                .build();
+    }
 }
