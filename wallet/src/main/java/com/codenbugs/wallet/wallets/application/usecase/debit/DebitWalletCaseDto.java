@@ -24,7 +24,7 @@ public class DebitWalletCaseDto {
 
     private TransactionTargetType convertTargetType(String targetType) {
         try {
-            return TransactionTargetType.valueOf(targetType.toUpperCase());
+            return TransactionTargetType.valueOf(targetType.toLowerCase());
         } catch (IllegalArgumentException | NullPointerException e) {
             throw new InvalidPropertyEntityDomain(
                     "El tipo de transaccion '" + targetType + "' no es válido. Valores permitidos: "

@@ -61,6 +61,7 @@ public class TransactionDomainEntity {
             case debit_snack -> this.description = "Compra de snack realizada desde la billetera digital";
             case debit_ad -> this.description = "Pago de anuncio realizado desde la billetera digital";
             case debit_ad_block -> this.description = "Pago de bloqueo de anuncio realizado desde la billetera digital";
+            case debit_cinema -> this.description = "Pago estancia de cine en el sistema realizado desde la billetera digital";
             default -> this.description = "Transacción realizada desde la billetera digital";
         }
     }

@@ -6,5 +6,6 @@ public enum TransactionTargetType {
       debit_snack,
       debit_ad,
       debit_ad_block,
+      debit_cinema,
       other
 }

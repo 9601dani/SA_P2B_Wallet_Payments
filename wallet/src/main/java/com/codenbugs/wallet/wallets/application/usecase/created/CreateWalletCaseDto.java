@@ -21,7 +21,7 @@ public class CreateWalletCaseDto {
 
     private WalletTargetType convertTargetType(String targetType) {
         try {
-            return WalletTargetType.valueOf(targetType.toUpperCase());
+            return WalletTargetType.valueOf(targetType.toLowerCase());
         } catch (IllegalArgumentException | NullPointerException e) {
             throw new InvalidPropertyEntityDomain(
                     "El tipo de propietario '" + targetType + "' no es válido. Valores permitidos: "

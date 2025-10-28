@@ -17,6 +17,7 @@ public class TransactionPersistenceMapper {
                 .amount(domainEntity.getAmount())
                 .transactionType(domainEntity.getTransactionType())
                 .transactionDate(domainEntity.getTransactionDate())
+                .description(domainEntity.getDescription())
                 .build();
     }
 
