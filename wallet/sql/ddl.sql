@@ -54,3 +54,16 @@ CREATE TABLE "config_company"."global_cost" (
 
 CREATE UNIQUE INDEX ON "finance"."wallet" ("owner_type", "owner_id");
 ALTER TABLE "finance"."transaction" ADD FOREIGN KEY ("wallet_id") REFERENCES "finance"."wallet" ("id");
+
+
+CREATE TABLE "finance"."cinema_payment"
+(
+    id         UUID PRIMARY KEY DEFAULT (uuid_generate_v4()),
+    cinema_id  UUID           NOT NULL,
+    days       INTEGER        NOT NULL,
+    start_date DATE           NOT NULL,
+    end_date   DATE           NOT NULL,
+    price_paid DECIMAL(10, 2) NOT NULL,
+    created_at TIMESTAMP        DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP
+);
