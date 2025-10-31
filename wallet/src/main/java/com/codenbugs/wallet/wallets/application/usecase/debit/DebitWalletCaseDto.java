@@ -2,7 +2,6 @@ package com.codenbugs.wallet.wallets.application.usecase.debit;
 
 import com.codenbugs.wallet.common.application.exception.InvalidPropertyEntityDomain;
 import com.codenbugs.wallet.transacctions.domain.enums.TransactionTargetType;
-import com.codenbugs.wallet.wallets.domain.enums.WalletTargetType;
 import com.codenbugs.wallet.wallets.domain.model.WalletDomainEntity;
 import lombok.AllArgsConstructor;
 import lombok.Value;
