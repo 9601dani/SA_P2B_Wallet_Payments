@@ -86,5 +86,32 @@ public class RabbitConfig {
         rabbitTemplate.setMessageConverter(converter);
         return rabbitTemplate;
     }
+
+    // === AD CREATED ===
+    @Value("${rabbitmq.exchange.ad:ad.exchange}")
+    private String adExchange;
+
+    @Value("${rabbitmq.routing.ad_created:ad.created}")
+    private String adCreatedRoutingKey;
+
+    @Value("${rabbitmq.queues.ad_created_notify:ad.created.queue}")
+    private String adCreatedQueue;
+
+    @Bean
+    public TopicExchange adExchange() {
+        return new TopicExchange(adExchange, true, false);
+    }
+
+    @Bean
+    public Queue adCreatedQueue() {
+        return new Queue(adCreatedQueue, true);
+    }
+
+    @Bean
+    public Binding adCreatedBinding(Queue adCreatedQueue, TopicExchange adExchange) {
+        return BindingBuilder.bind(adCreatedQueue)
+                .to(adExchange)
+                .with(adCreatedRoutingKey);
+    }
 }
 
