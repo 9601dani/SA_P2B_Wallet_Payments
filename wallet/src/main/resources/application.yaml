@@ -61,14 +61,18 @@ rabbitmq:
     revBlockAd: revBlockAd.exchange
     ad: ad.exchange
     revAd: revAd.exchange
+    wallet: wallet.exchange
 
   routing:
     blockAd_created: blockAd.created
     revBlockAd_created: revBlockAd.created
     ad_created: ad.created
     revAd_created: revAd.created
+    wallet_created: wallet.created
+
 
   queues:
     blockAd_created_notify: blockAd.created.queue
     ad_created_notify: ad.created.queue
+    wallet_created_notify: wallet.created.queue
 

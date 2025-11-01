@@ -35,6 +35,15 @@ public class RabbitConfig {
     @Value("${rabbitmq.queues.revBlockAd_created_notify:revBlockAd.created.queue}")
     private String revBlockAdCreatedQueue;
 
+    // === WALLET ===
+    @Value("${rabbitmq.exchange.wallet:wallet.exchange}")
+    private String walletExchange;
+
+    @Value("${rabbitmq.routing.wallet_created:wallet.created}")
+    private String walletRoutingKey;
+
+    @Value("${rabbitmq.queues.wallet_created_notify: wallet.created.queue}")
+    private String walletRegisterQueue;
 
 
     // === BLOCK AD CONFIGURATION ===
@@ -71,6 +80,24 @@ public class RabbitConfig {
         return BindingBuilder.bind(revBlockAdCreatedQueue)
                 .to(revBlockAdExchange)
                 .with(revBlockAdCreatedRoutingKey);
+    }
+
+    // === WALLET CONFIGURATION ===
+    @Bean
+    public TopicExchange walletExchange() {
+        return new TopicExchange(walletExchange, true, false);
+    }
+
+    @Bean
+    public Queue walletQueue() {
+        return new Queue(walletRegisterQueue, true);
+    }
+
+    @Bean
+    public Binding walletBinding(Queue walletQueue, TopicExchange walletExchange) {
+        return BindingBuilder.bind(walletQueue)
+                .to(walletExchange)
+                .with(walletRoutingKey);
     }
 
     // === COMMON ===
