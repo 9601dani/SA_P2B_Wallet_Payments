@@ -70,9 +70,7 @@ rabbitmq:
     revAd_created: revAd.created
     wallet_created: wallet.created
 
-
   queues:
     blockAd_created_notify: blockAd.created.queue
     ad_created_notify: ad.created.queue
     wallet_created_notify: wallet.created.queue
-
