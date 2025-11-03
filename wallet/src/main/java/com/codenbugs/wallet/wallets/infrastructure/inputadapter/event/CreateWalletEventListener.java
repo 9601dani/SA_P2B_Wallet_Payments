@@ -17,11 +17,12 @@ public class CreateWalletEventListener {
 
     @RabbitListener(queues = "${rabbitmq.queues.wallet_created_notify}")
     public void handleCreateWallet(Map<String, Object> payload) {
-        CreateWalletCaseDto createWalletCaseDto = new CreateWalletCaseDto(
-                payload.get("ownerType").toString(),
-                UUID.fromString(payload.get("ownerId").toString())
-                );
+
         try {
+            CreateWalletCaseDto createWalletCaseDto = new CreateWalletCaseDto(
+                    payload.get("ownerType").toString(),
+                    UUID.fromString(payload.get("ownerId").toString())
+            );
             creatingWalletInputPort.createWallet(createWalletCaseDto);
         }catch (Exception e){
             System.out.println("Error al crear el wallet: " + e.getMessage());

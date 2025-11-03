@@ -21,20 +21,25 @@ public class PayBlockAdEventListener {
     @RabbitListener(queues = "${rabbitmq.queues.blockAd_created_notify}")
     public void handleNewShowTime(Map<String, Object> payload) {
 
-        DebitWalletCaseDto debitWalletCaseDto = new DebitWalletCaseDto(
-                UUID.fromString(payload.get("walletId").toString()),
-                new BigDecimal(payload.get("amount").toString()),
-                payload.get("typeTransaction").toString()
-        );
-
-        UUID adBlockId = UUID.fromString(payload.get("adBlockId").toString());
+        UUID adBlockId = null;
+        DebitWalletCaseDto debitWalletCaseDto = null;
 
         try {
+            debitWalletCaseDto = new DebitWalletCaseDto(
+                    UUID.fromString(payload.get("walletId").toString()),
+                    new BigDecimal(payload.get("amount").toString()),
+                    payload.get("typeTransaction").toString()
+            );
+
+            adBlockId = UUID.fromString(payload.get("adBlockId").toString());
+
             debitWalletInputPort.debitWallet(debitWalletCaseDto);
             revBlockAdEventPort.revBlockAdEvent("ACTIVE", adBlockId, false, debitWalletCaseDto.getWalletId());
         }catch (Exception e){
-            revBlockAdEventPort.revBlockAdEvent("REJECTED", adBlockId, false, debitWalletCaseDto.getWalletId());
-            System.out.println("Error al debitar la wallet: " + e.getMessage());
+            if(adBlockId != null || debitWalletCaseDto != null){
+                revBlockAdEventPort.revBlockAdEvent("REJECTED", adBlockId, false, debitWalletCaseDto.getWalletId());
+                System.out.println("Error al debitar la wallet: " + e.getMessage());
+            }
         }
 
     }

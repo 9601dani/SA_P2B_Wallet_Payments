@@ -1,6 +1,5 @@
 package com.codenbugs.wallet.wallets.infrastructure.outputadapter.event;
 
-import com.codenbugs.wallet.common.infrastructure.exception.NotificationSendException;
 import com.codenbugs.wallet.wallets.application.ports.output.RevBlockAdEventPort;
 import org.springframework.amqp.core.AmqpTemplate;
 import org.springframework.core.env.Environment;
