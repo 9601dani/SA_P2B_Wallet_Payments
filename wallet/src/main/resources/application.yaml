@@ -56,7 +56,7 @@ security:
 
 client:
   services:
-    auth-identity: ${AUTH-IDENTITY_URL:http://localhost:8081}
+    auth-identity: ${AUTH_IDENTITY_URL:http://localhost:8081}
     cinema: ${CINEMA_URL:http://localhost:8083}
 
 rabbitmq:
