@@ -41,6 +41,15 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
 
+  rabbitmq:
+    host: ${RABBIT_HOST}
+    port: ${RABBIT_PORT}
+    username: ${RABBIT_USER}
+    password: ${RABBIT_PASS}
+    virtual-host: ${RABBIT_VHOST}
+    ssl:
+      enabled: true
+
 security:
   rsa:
     public-key: classpath:certs/public-key.pem
@@ -51,11 +60,6 @@ client:
     cinema: ${CINEMA_URL:http://localhost:8083}
 
 rabbitmq:
-  host: ${RABBIT_HOST:localhost}
-  port: ${RABBIT_PORT:5672}
-  username: ${RABBIT_USER:guest}
-  password: ${RABBIT_PASS:guest}
-
   exchange:
     blockAd: blockAd.exchange
     revBlockAd: revBlockAd.exchange
