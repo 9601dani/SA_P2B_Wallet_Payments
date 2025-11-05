@@ -6,6 +6,7 @@ import com.codenbugs.wallet.transacctions.application.ports.output.CreatingTrans
 import com.codenbugs.wallet.transacctions.domain.enums.TransactionTargetType;
 import com.codenbugs.wallet.transacctions.domain.models.TransactionDomainEntity;
 import com.codenbugs.wallet.wallets.application.ports.input.RechargeWalletInputPort;
+import com.codenbugs.wallet.wallets.application.ports.output.BillNotificationEventPort;
 import com.codenbugs.wallet.wallets.application.ports.output.FindingWalletByIdOutputPort;
 import com.codenbugs.wallet.wallets.application.ports.output.UpdateBalanceWalletOutputPort;
 import com.codenbugs.wallet.wallets.domain.model.WalletDomainEntity;
@@ -22,6 +23,7 @@ public class RechargeWalletUseCase implements RechargeWalletInputPort {
     private final FindingWalletByIdOutputPort findingWalletByIdOutputPort;
     private final CreatingTransactionOutputPort creatingTransactionOutputPort;
     private final TransactionTargetType transactionType = TransactionTargetType.recharge;
+//    private final BillNotificationEventPort billNotificationEventPort;
 
     @Override
     @Transactional
@@ -44,9 +46,8 @@ public class RechargeWalletUseCase implements RechargeWalletInputPort {
                 transactionType
         );
 
-        creatingTransactionOutputPort.createTransaction(transaction);
-
-        // TODO: enviar notificación al usuario sobre la recarga exitosa
+        TransactionDomainEntity trxSaved = creatingTransactionOutputPort.createTransaction(transaction);
+//        billNotificationEventPort.billNotificationEvent(trxSaved);
 
     }
 }

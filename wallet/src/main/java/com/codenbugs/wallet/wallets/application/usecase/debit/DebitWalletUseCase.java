@@ -6,6 +6,7 @@ import com.codenbugs.wallet.common.infrastructure.exception.BadRequestException;
 import com.codenbugs.wallet.transacctions.application.ports.output.CreatingTransactionOutputPort;
 import com.codenbugs.wallet.transacctions.domain.models.TransactionDomainEntity;
 import com.codenbugs.wallet.wallets.application.ports.input.DebitWalletInputPort;
+import com.codenbugs.wallet.wallets.application.ports.output.BillNotificationEventPort;
 import com.codenbugs.wallet.wallets.application.ports.output.FindingWalletByIdOutputPort;
 import com.codenbugs.wallet.wallets.application.ports.output.UpdateBalanceWalletOutputPort;
 import com.codenbugs.wallet.wallets.domain.model.WalletDomainEntity;
@@ -21,6 +22,7 @@ public class DebitWalletUseCase implements DebitWalletInputPort {
     private final FindingWalletByIdOutputPort findingWalletByIdOutputPort;
     private final CreatingTransactionOutputPort creatingTransactionOutputPort;
     private final UpdateBalanceWalletOutputPort updateBalanceWalletOutputPort;
+//    private final BillNotificationEventPort billNotificationEventPort;
 
     @Override
     @Transactional
@@ -48,9 +50,8 @@ public class DebitWalletUseCase implements DebitWalletInputPort {
                 domainEntity.getTypeTransaction()
         );
 
-        creatingTransactionOutputPort.createTransaction(transaction);
-
-        // TODO: enviar notificación al usuario sobre el debito exitoso
+        TransactionDomainEntity trxSaved = creatingTransactionOutputPort.createTransaction(transaction);
+//        billNotificationEventPort.billNotificationEvent(trxSaved);
 
     }
 }

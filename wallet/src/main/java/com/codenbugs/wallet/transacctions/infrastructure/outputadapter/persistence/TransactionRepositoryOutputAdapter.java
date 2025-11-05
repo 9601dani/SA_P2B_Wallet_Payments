@@ -22,9 +22,10 @@ public class TransactionRepositoryOutputAdapter implements CreatingTransactionOu
 
     @Override
     @Transactional
-    public void createTransaction(TransactionDomainEntity domainEntity) {
+    public TransactionDomainEntity createTransaction(TransactionDomainEntity domainEntity) {
         TransactionDBEntity dbEntity = transactionPersistenceMapper.toDbEntity(domainEntity);
-        transactionDBRepository.save(dbEntity);
+        var transaction =  transactionDBRepository.save(dbEntity);
+        return transactionPersistenceMapper.toDomainEntity(transaction);
     }
 
     @Override
