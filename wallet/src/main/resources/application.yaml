@@ -64,6 +64,8 @@ rabbitmq:
     wallet: wallet.exchange
     ticket: ticket.exchange
     stateTicket: stateTicket.exchange
+    snackSale: snackSale.exchange
+    revSnackSale: revSnackSale.exchange
 
   routing:
     blockAd_created: blockAd.created
@@ -73,9 +75,11 @@ rabbitmq:
     wallet_created: wallet.created
     ticket_created: ticket.created
     stateTicket_created: stateTicket.created
+    revSnackSale_created: revSnackSale.created
 
   queues:
     blockAd_created_notify: blockAd.created.queue
     ad_created_notify: ad.created.queue
     wallet_created_notify: wallet.created.queue
     ticket_created_notify: ticket.created.queue
+    snack_sale_created_notify: snackSale.created.notify

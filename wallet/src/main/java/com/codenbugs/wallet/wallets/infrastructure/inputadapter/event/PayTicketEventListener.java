@@ -42,6 +42,5 @@ public class PayTicketEventListener {
                 System.out.println("Error al debitar la wallet: " + e.getMessage());
             }
         }
-
     }
 }
