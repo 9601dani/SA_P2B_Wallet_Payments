@@ -23,7 +23,7 @@ public class RechargeWalletUseCase implements RechargeWalletInputPort {
     private final FindingWalletByIdOutputPort findingWalletByIdOutputPort;
     private final CreatingTransactionOutputPort creatingTransactionOutputPort;
     private final TransactionTargetType transactionType = TransactionTargetType.recharge;
-//    private final BillNotificationEventPort billNotificationEventPort;
+    private final BillNotificationEventPort billNotificationEventPort;
 
     @Override
     @Transactional
@@ -47,7 +47,6 @@ public class RechargeWalletUseCase implements RechargeWalletInputPort {
         );
 
         TransactionDomainEntity trxSaved = creatingTransactionOutputPort.createTransaction(transaction);
-//        billNotificationEventPort.billNotificationEvent(trxSaved);
-
+        billNotificationEventPort.billNotificationEvent(trxSaved, currentWallet);
     }
 }

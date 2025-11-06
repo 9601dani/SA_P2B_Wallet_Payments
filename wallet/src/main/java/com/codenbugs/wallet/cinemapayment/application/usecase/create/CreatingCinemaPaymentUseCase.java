@@ -11,6 +11,7 @@ import com.codenbugs.wallet.globalCost.domain.enums.TypeCost;
 import com.codenbugs.wallet.transacctions.application.ports.output.CreatingTransactionOutputPort;
 import com.codenbugs.wallet.transacctions.domain.enums.TransactionTargetType;
 import com.codenbugs.wallet.transacctions.domain.models.TransactionDomainEntity;
+import com.codenbugs.wallet.wallets.application.ports.output.BillNotificationEventPort;
 import com.codenbugs.wallet.wallets.application.ports.output.FindingWalletByOwnerIdOutputPort;
 import com.codenbugs.wallet.wallets.application.ports.output.UpdateBalanceWalletOutputPort;
 import lombok.RequiredArgsConstructor;
@@ -29,6 +30,7 @@ public class CreatingCinemaPaymentUseCase implements CreatingCinemaPaymentInputP
     private final FindingWalletByOwnerIdOutputPort findingWalletByOwnerIdOutputPort;
     private final UpdateBalanceWalletOutputPort updateBalanceWalletOutputPort;
     private final CreatingTransactionOutputPort creatingTransactionOutputPort;
+    private final BillNotificationEventPort billNotificationEventPort;
 
 
     @Override
@@ -72,10 +74,11 @@ public class CreatingCinemaPaymentUseCase implements CreatingCinemaPaymentInputP
         updateBalanceWalletOutputPort.updateBalanceWallet(walletOpt.getId(), newBalance);
 
         // crear la transaccion
-        creatingTransactionOutputPort.createTransaction(newTransaction);
+        var trxSaved = creatingTransactionOutputPort.createTransaction(newTransaction);
 
         // guardar el pago del cine
         storingCinemaPaymentInputPort.saveCinemaPayment(newCinemaPayment);
 
+        billNotificationEventPort.billNotificationEvent(trxSaved, walletOpt);
     }
 }

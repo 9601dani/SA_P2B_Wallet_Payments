@@ -22,7 +22,7 @@ public class DebitWalletUseCase implements DebitWalletInputPort {
     private final FindingWalletByIdOutputPort findingWalletByIdOutputPort;
     private final CreatingTransactionOutputPort creatingTransactionOutputPort;
     private final UpdateBalanceWalletOutputPort updateBalanceWalletOutputPort;
-//    private final BillNotificationEventPort billNotificationEventPort;
+    private final BillNotificationEventPort billNotificationEventPort;
 
     @Override
     @Transactional
@@ -51,7 +51,6 @@ public class DebitWalletUseCase implements DebitWalletInputPort {
         );
 
         TransactionDomainEntity trxSaved = creatingTransactionOutputPort.createTransaction(transaction);
-//        billNotificationEventPort.billNotificationEvent(trxSaved);
-
+        billNotificationEventPort.billNotificationEvent(trxSaved, currentWallet);
     }
 }

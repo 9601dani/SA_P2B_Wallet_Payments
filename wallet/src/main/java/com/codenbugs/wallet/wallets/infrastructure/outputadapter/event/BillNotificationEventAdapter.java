@@ -2,6 +2,7 @@ package com.codenbugs.wallet.wallets.infrastructure.outputadapter.event;
 
 import com.codenbugs.wallet.transacctions.domain.models.TransactionDomainEntity;
 import com.codenbugs.wallet.wallets.application.ports.output.BillNotificationEventPort;
+import com.codenbugs.wallet.wallets.domain.model.WalletDomainEntity;
 import org.springframework.amqp.core.AmqpTemplate;
 import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Service;
@@ -24,9 +25,11 @@ public class BillNotificationEventAdapter implements BillNotificationEventPort {
 
 
     @Override
-    public void billNotificationEvent(TransactionDomainEntity transactionDomainEntity) {
+    public void billNotificationEvent(TransactionDomainEntity transactionDomainEntity, WalletDomainEntity wallet) {
         try {
             Map<String, Object> payload = new HashMap<>();
+            payload.put("ownerType", wallet.getOwnerType().name());
+            payload.put("ownerId", wallet.getOwnerId());
             payload.put("amount", transactionDomainEntity.getAmount());
             payload.put("transactionType", transactionDomainEntity.getTransactionType().name());
             payload.put("description", transactionDomainEntity.getDescription());
