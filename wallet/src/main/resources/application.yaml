@@ -82,6 +82,7 @@ rabbitmq:
     stateTicket_created: stateTicket.created
     revSnackSale_created: revSnackSale.created
     billTransaction_created: billTransaction.created
+    wallet_payment_completed: wallet.payment.completed
 
   queues:
     blockAd_created_notify: blockAd.created.queue
@@ -89,3 +90,4 @@ rabbitmq:
     wallet_created_notify: wallet.created.queue
     ticket_created_notify: ticket.created.queue
     snack_sale_created_notify: snackSale.created.notify
+    wallet_payment_completed_notify: wallet.payment.completed.queue

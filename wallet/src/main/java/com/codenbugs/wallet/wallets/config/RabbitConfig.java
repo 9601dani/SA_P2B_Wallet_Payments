@@ -15,6 +15,25 @@ import org.springframework.context.annotation.Configuration;
 public class RabbitConfig {
 
 
+    // === WALLET PAYMENT COMPLETED ===
+    @Value("${rabbitmq.routing.wallet_payment_completed:wallet.payment.completed}")
+    private String walletPaymentCompletedRoutingKey;
+
+    @Value("${rabbitmq.queues.wallet_payment_completed_notify:wallet.payment.completed.queue}")
+    private String walletPaymentCompletedQueue;
+
+    @Bean
+    public Queue walletPaymentCompletedQueue() {
+        return new Queue(walletPaymentCompletedQueue, true);
+    }
+
+    @Bean
+    public Binding walletPaymentCompletedBinding(Queue walletPaymentCompletedQueue, TopicExchange walletExchange) {
+        return BindingBuilder.bind(walletPaymentCompletedQueue)
+                .to(walletExchange)
+                .with(walletPaymentCompletedRoutingKey);
+    }
+
     // === BLOCK AD ===
     @Value("${rabbitmq.exchange.blockAd:blockAd.exchange}")
     private String blockAdExchange;

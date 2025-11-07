@@ -9,6 +9,7 @@ import com.codenbugs.wallet.wallets.application.ports.input.DebitWalletInputPort
 import com.codenbugs.wallet.wallets.application.ports.output.BillNotificationEventPort;
 import com.codenbugs.wallet.wallets.application.ports.output.FindingWalletByIdOutputPort;
 import com.codenbugs.wallet.wallets.application.ports.output.UpdateBalanceWalletOutputPort;
+import com.codenbugs.wallet.wallets.application.ports.output.WalletPaymentEventPort;
 import com.codenbugs.wallet.wallets.domain.model.WalletDomainEntity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,6 +24,7 @@ public class DebitWalletUseCase implements DebitWalletInputPort {
     private final CreatingTransactionOutputPort creatingTransactionOutputPort;
     private final UpdateBalanceWalletOutputPort updateBalanceWalletOutputPort;
     private final BillNotificationEventPort billNotificationEventPort;
+    private final WalletPaymentEventPort walletPaymentEventPort;
 
     @Override
     @Transactional
@@ -52,5 +54,9 @@ public class DebitWalletUseCase implements DebitWalletInputPort {
 
         TransactionDomainEntity trxSaved = creatingTransactionOutputPort.createTransaction(transaction);
         billNotificationEventPort.billNotificationEvent(trxSaved, currentWallet);
+
+        if ("debit_ad".equalsIgnoreCase(domainEntity.getTypeTransaction().name())) {
+            walletPaymentEventPort.publishWalletPaymentCompleted(trxSaved, currentWallet);
+        }
     }
 }
